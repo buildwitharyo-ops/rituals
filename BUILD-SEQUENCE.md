@@ -87,26 +87,7 @@ When done: provide a tiny temporary test (a script or a throwaway route) proving
 
 ---
 
-## Slice Roadmap (dependency-ordered)
 
-| # | Slice | Depends on | Ships |
-|---|---|---|---|
-| 2 | Shared UI kit + format/whatsapp utils | 0,1 | ProductCard, Badge, PriceDisplay, SectionHeading, CTA buttons; idr/stockLabel/badgeLabel; WhatsApp builder |
-| 3 | Homepage | 2 | Full homepage on mock data |
-| 4 | Catalog / product listing | 2 | Grid + category & brand filters + search + sort + mobile drawer |
-| 5 | Product detail | 2 | Gallery, specs/fitment, beans-or-gear, CTAs, related |
-| 6 | Cart | 2 | Cart context, add/update/remove, summary |
-| 7 | WhatsApp checkout | 6 | Message build + wa.me from cart and from product |
-| 8 | About / brand story | 2 | About page |
-| 9 | SEO + footer polish pass | 3–8 | Metadata, slugs, alt text, sitemap/robots, internal links |
-| 10 | Admin shell + dashboard | 2 | Admin layout/sidebar + dashboard cards (mock) |
-| 11 | Admin product management | 10 | List + add/edit/delete forms (non-persistent) |
-| 12 | Admin category management | 10 | List + create/edit/reorder/hide (non-persistent) |
-| 13 | Admin orders + promotions + content | 10 | Orders table + status UI; promo + content screens (non-persistent) |
-
-After Slice 13 and your approval → **Backend phase (B0+)** at the bottom.
-
----
 
 ## Slice 2 — Shared UI kit + utils
 
@@ -145,6 +126,7 @@ Checklist: PriceDisplay shows Rp1.200.000; compareAt strikes only when higher; P
 
 ```
 Read CLAUDE.md, PRD.md (§9 spine, §11 Homepage), SCHEMA.md (§9 getters, siteContent).
+
 
 Goal: the full homepage on mock data, following the nircoffee.id structural rhythm adapted to Rituals (warm-dark editorial).
 
