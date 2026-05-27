@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Warm-dark editorial palette (HSL components — used via hsl(var(--x))) */
+
+    /* Cream / off-white light surfaces */
+    --cream-50: 36 38% 96%;     /* almost-white cream */
+    --cream-100: 34 35% 93%;    /* default cream (~#F4ECDF) */
+    --cream: 34 35% 93%;
+    --cream-200: 33 30% 87%;    /* warm beige */
+
+    /* Espresso / charcoal warm-dark surfaces */
+    --espresso-800: 22 24% 14%;
+    --espresso-900: 20 26% 10%;  /* ~#1F1612 */
+    --espresso: 22 24% 14%;
+
+    /* Terracotta / burnt-orange accent (from logo) */
+    --terracotta-400: 17 65% 60%;
+    --terracotta-500: 16 64% 52%;   /* primary brand accent ~#C25A33 */
+    --terracotta: 16 64% 52%;
+    --terracotta-600: 16 70% 44%;
+    --terracotta-700: 17 75% 36%;
+
+    /* Semantic surface tokens */
+    --background: 34 35% 93%;            /* cream */
+    --foreground: 22 24% 14%;            /* espresso */
+    --muted: 33 28% 88%;
+    --muted-foreground: 22 12% 36%;
+    --border: 30 18% 82%;
+    --input: 30 18% 82%;
+    --ring: 16 64% 52%;
+    --primary: 16 64% 52%;               /* terracotta */
+    --primary-foreground: 36 38% 96%;
+    --secondary: 22 24% 14%;             /* espresso */
+    --secondary-foreground: 36 38% 96%;
+    --accent: 33 30% 87%;
+    --accent-foreground: 22 24% 14%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 36 38% 96%;
+    --card: 36 38% 96%;
+    --card-foreground: 22 24% 14%;
+    --popover: 36 38% 96%;
+    --popover-foreground: 22 24% 14%;
+
+    --radius: 0.5rem;
+  }
+
+  /* Optional dark inversion — espresso-dominant. Not wired to a toggle yet;
+     useful for full-bleed dark sections via the `dark` class on a wrapper. */
+  .dark {
+    --background: 22 24% 14%;
+    --foreground: 36 38% 96%;
+    --muted: 22 16% 22%;
+    --muted-foreground: 30 18% 72%;
+    --border: 22 16% 24%;
+    --input: 22 16% 24%;
+    --ring: 16 64% 52%;
+    --primary: 16 64% 52%;
+    --primary-foreground: 36 38% 96%;
+    --secondary: 33 30% 87%;
+    --secondary-foreground: 22 24% 14%;
+    --accent: 22 16% 22%;
+    --accent-foreground: 36 38% 96%;
+    --card: 22 24% 14%;
+    --card-foreground: 36 38% 96%;
+    --popover: 22 24% 14%;
+    --popover-foreground: 36 38% 96%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif tracking-tight;
+  }
+}
+
+@layer components {
+  .container-narrow {
+    @apply mx-auto w-full max-w-3xl px-4 sm:px-6 lg:px-8;
+  }
+}
