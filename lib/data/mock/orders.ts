@@ -1,0 +1,151 @@
+import type { Order } from "../types";
+
+/**
+ * SCHEMA §6 + §2.orders — admin-screen fixtures.
+ *
+ * MVP front-end does NOT write orders (checkout is WhatsApp only). These mock
+ * rows exist purely so the admin "Orders / Inquiries" screen (Slice 13) has
+ * realistic data to render. Item snapshots reference real product IDs so the
+ * future backend-phase items column structure is honest.
+ */
+export const ordersSeed: Order[] = [
+  {
+    id: "44444444-4444-4444-4444-444400000001",
+    customerName: "Bima Pratama",
+    phone: "+62 812 3456 7890",
+    email: "bima.p@example.com",
+    address: "Kemang, Jakarta Selatan",
+    items: [
+      {
+        productId: "33333333-3333-3333-3333-333300000001",
+        name: "DF54 Single Dose Grinder (2025 Red Titanium Burr)",
+        price: 4_500_000,
+        quantity: 1,
+        image: "/products/df54-single-dose-grinder-red-titanium.jpg",
+      },
+      {
+        productId: "33333333-3333-3333-3333-333300000008",
+        name: "IKAPE Retractable WDT Tool",
+        price: 499_000,
+        quantity: 1,
+        image: "/products/ikape-retractable-wdt-tool.jpg",
+      },
+    ],
+    subtotal: 4_999_000,
+    shippingCost: 0,
+    total: 4_999_000,
+    status: "new",
+    paymentStatus: "unpaid",
+    deliveryStatus: "pending",
+    notes: "Wants to know if 220V plug type B works in Jakarta.",
+    createdAt: "2026-05-20T03:14:00.000Z",
+    updatedAt: "2026-05-20T03:14:00.000Z",
+  },
+  {
+    id: "44444444-4444-4444-4444-444400000002",
+    customerName: "Sasha Wijaya",
+    phone: "+62 877 1234 5678",
+    email: null,
+    address: "Bandung",
+    items: [
+      {
+        productId: "33333333-3333-3333-3333-333300000011",
+        name: "April Glass Brewer",
+        price: 650_000,
+        quantity: 1,
+        image: "/products/april-glass-brewer.jpg",
+      },
+      {
+        productId: "33333333-3333-3333-3333-333300000013",
+        name: "Terraform La Esmeralda Pink Bourbon",
+        price: 400_000,
+        quantity: 2,
+        image: "/products/terraform-la-esmeralda-pink-bourbon.jpg",
+      },
+    ],
+    subtotal: 1_450_000,
+    shippingCost: 0,
+    total: 1_450_000,
+    status: "confirmed",
+    paymentStatus: "paid",
+    deliveryStatus: "shipped",
+    notes: null,
+    createdAt: "2026-05-18T11:02:00.000Z",
+    updatedAt: "2026-05-19T08:30:00.000Z",
+  },
+  {
+    id: "44444444-4444-4444-4444-444400000003",
+    customerName: "Raka Hartono",
+    phone: "+62 821 9876 5432",
+    email: "raka@example.com",
+    address: "Surabaya",
+    items: [
+      {
+        productId: "33333333-3333-3333-3333-333300000007",
+        name: "SSP Multipurpose (MP) 83mm Burr",
+        price: 6_749_000,
+        quantity: 1,
+        image: "/products/ssp-multipurpose-83mm-burr.jpg",
+      },
+    ],
+    subtotal: 6_749_000,
+    shippingCost: 0,
+    total: 6_749_000,
+    status: "processing",
+    paymentStatus: "paid",
+    deliveryStatus: "pending",
+    notes: "Owns a DF83 — confirm fitment before shipping.",
+    createdAt: "2026-05-15T15:48:00.000Z",
+    updatedAt: "2026-05-17T10:00:00.000Z",
+  },
+  {
+    id: "44444444-4444-4444-4444-444400000004",
+    customerName: "Dewi Anjani",
+    phone: "+62 813 4567 8901",
+    email: null,
+    address: "Yogyakarta",
+    items: [
+      {
+        productId: "33333333-3333-3333-3333-333300000004",
+        name: "Comandante C40 Electric Power Module",
+        price: 1_200_000,
+        quantity: 1,
+        image: "/products/comandante-c40-electric-power-module.jpg",
+      },
+    ],
+    subtotal: 1_200_000,
+    shippingCost: 0,
+    total: 1_200_000,
+    status: "completed",
+    paymentStatus: "paid",
+    deliveryStatus: "delivered",
+    notes: null,
+    createdAt: "2026-05-08T07:25:00.000Z",
+    updatedAt: "2026-05-12T14:10:00.000Z",
+  },
+  {
+    id: "44444444-4444-4444-4444-444400000005",
+    customerName: "Walk-in inquiry",
+    phone: "+62 855 1111 2222",
+    email: null,
+    address: null,
+    items: [
+      {
+        productId: "33333333-3333-3333-3333-333300000005",
+        name: "SSP Burr 98mm Set (ULF / Brew / HU / LU)",
+        price: 8_750_000,
+        quantity: 1,
+        image: "/products/ssp-burr-98mm-set.jpg",
+      },
+    ],
+    subtotal: 8_750_000,
+    shippingCost: 0,
+    total: 8_750_000,
+    status: "cancelled",
+    paymentStatus: "unpaid",
+    deliveryStatus: "pending",
+    notes: "Buyer chose to wait for restock.",
+    createdAt: "2026-05-02T12:00:00.000Z",
+    updatedAt: "2026-05-03T09:00:00.000Z",
+  },
+];

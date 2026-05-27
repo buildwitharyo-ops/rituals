@@ -7,8 +7,8 @@
 
 ## Current focus / next step / notes
 
-- **Current focus:** Phase 0 complete — skeleton ready for Vercel deploy.
-- **Next step:** Aryo deploys to Vercel, then we start Slice 1 (mock data layer).
+- **Current focus:** Phase 1 complete — `/lib/data` contract locked, 33/33 self-tests pass.
+- **Next step:** Slice 2 — shared UI kit (ProductCard / PriceDisplay / Badge / StockPill) + WhatsApp message builder. Aryo can still deploy to Vercel anytime; data layer is server-safe.
 - **Notes:** Frontend-first. Mock data only through Slice 13. Backend phase (B0+) starts only after the full front-end is approved.
 
 ---
@@ -19,7 +19,7 @@
 |---|---|---|---|
 | — | Manual Setup (repo, files, Vercel link) | done | repo created, 5 context files in root, Vercel connected |
 | 0 | Foundation skeleton (no features, no backend) | done | builds + deploys; header/footer + mobile nav; logo; `idr()` works |
-| 1 | Mock data layer (types + seed + getters) | todo | `/lib/data` getters return seed, filter/sort, exclude inactive |
+| 1 | Mock data layer (types + seed + getters) | done | `/lib/data` getters return seed, filter/sort, exclude inactive |
 | 2 | Shared UI kit + format/whatsapp utils | todo | ProductCard/PriceDisplay/Badge/StockPill + idr/whatsapp builders |
 | 3 | Homepage | todo | all 8 sections on mock data, responsive |
 | 4 | Catalog / product listing | todo | category+brand filter, search, 4 sorts, mobile drawer, empty state |
@@ -51,3 +51,4 @@
 > One line per session: date · slice · what shipped · any open issue carried forward.
 
 - 2026-05-27 · Phase 0 · scaffolded Next 14 + TS strict + Tailwind, design tokens (cream/espresso/terracotta + Playfair/Inter), Header (logo + nav + cart icon count 0 + mobile Sheet drawer), Footer (brand/categories/contact/policies placeholders), landing hero at `/`, `lib/format/idr.ts` (all 4 quick-check cases pass), `next build` green.
+- 2026-05-27 · Phase 1 · built `/lib/data` contract — types (camelCase mirror of SCHEMA §2 + ProductBadge / StockStatus / OrderStatus / PaymentStatus / DeliveryStatus unions), seed (11 categories, 11 brands, 14 active products + 1 inactive fixture, 5 orders, 3 promotions, 4 site_content rows), and async getters (`getCategories` / `getCategoryBySlug` / `getBrands` / `getProducts(filters)` / `getProductBySlug` / `getFeaturedProducts` / `getBestSellers` / `getRelatedProducts` / `getPromotions` / `getSiteContent` / `getOrders`). Active filter baked in; 4 sort modes (price_asc / price_desc / newest / best_seller). 33/33 self-test cases pass; `next build` green. Image strategy documented at `public/products/README.md` (Unsplash placeholders, then real Rituals photos).
